@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import Papa from "papaparse";
 import "./App.css";
 import Leaderboard from "./Leaderboard.jsx";
-import SearchBar from "./SearchBar.jsx";
 
 function App() {
     const [players, setPlayers] = useState([]); // state to hold the playe rdata, initialised to empty
@@ -46,11 +45,11 @@ function App() {
     console.log(players);
 
     return (
-        <div>
-            <h1>EUTTC 2 Leaderboard</h1>
+        <main>
+            <h1>EUTTC Leaderboard</h1>
             {/* passing the player data to the Leaderboard component */}
             <Leaderboard players={players} /> 
-        </div>
+        </main>
     );
 }
 
