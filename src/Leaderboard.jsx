@@ -6,7 +6,10 @@ function Leaderboard( { players }) {
     let rankingType = "rating"; // default ranking type is rating
 
     const sortedPlayers = [...players].sort((a, b) => b.Rating - a.Rating); // sort players by rating in descending order
-    const rankedPlayers = sortedPlayers.map((player, index) => ({...player, rank: index + 1 })); // add rank to each player based on their position in the sorted array
+    const currentPlayers = sortedPlayers.filter(player => player.LastPlayed >= "2026-09-01"); // filter players who have played since start of THIS semester
+
+    // add rank to each player based on their position in the sorted array. can't just calculate it anymore as we filter the list 
+    const rankedPlayers = currentPlayers.map((player, index) => ({...player, rank: index + 1 })); 
     const filteredPlayers = rankedPlayers.filter(player => player.Name.toLowerCase().includes(searchPlayer.toLowerCase().trim())); // filter players based on search input, ignoring case and whitespace
 
     return (
