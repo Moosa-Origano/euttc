@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react";
 import SearchBar from "./SearchBar.jsx";
 import Papa from "papaparse";
-
+import "./Leaderboard.css"
 
 function Leaderboard( { players }) {
     const [searchPlayer, setSearchPlayer] = useState(""); // state to hold the search for player 
     const [matchHistory, setMatchHistory] = useState([]); // state to hold the match history data
     const [error, setError] = useState(null);
-    let rankingType = "rating"; // default ranking type is rating
+    const [rankingType, setRankingType] = useState("Rating")
+    const [sortDirection, setSortDirection] = useState(false)
 
     useEffect(() => {
         async function fetchMatchHistory() {
@@ -42,7 +43,7 @@ function Leaderboard( { players }) {
     }, [])
 
 
-    const sortedPlayers = [...players].sort((a, b) => b.Rating - a.Rating); // sort players by rating in descending order
+    let sortedPlayers = [...players].sort((a, b) => b[rankingType] - a[rankingType]); // sort players by rating in descending order
     const currentPlayers = sortedPlayers.filter(player => player.LastPlayed >= "2026-09-01"); // filter players who have played since start of THIS semester
 
     // add rank to each player based on their position in the sorted array. can't just calculate it anymore as we filter the list 
@@ -65,7 +66,15 @@ function Leaderboard( { players }) {
         };
     });
 
-    const filteredPlayers = rankedPlayers.filter(player => player.Name.toLowerCase().includes(searchPlayer.toLowerCase().trim())); // filter players based on search input, ignoring case and whitespace
+    let sortedRankedPlayers = [...rankedPlayers].sort((a, b) => {
+        if (sortDirection === true) {
+            return a[rankingType] - b[rankingType];
+        } else {
+            return b[rankingType] - a[rankingType];
+        }
+    });
+
+    const filteredPlayers = sortedRankedPlayers.filter(player => player.Name.toLowerCase().includes(searchPlayer.toLowerCase().trim())); // filter players based on search input, ignoring case and whitespace
 
     return (
         <div>
@@ -74,13 +83,13 @@ function Leaderboard( { players }) {
             <table>
                 <thead>
                     <tr>
-                        <th>Rank</th>
+                        <th><button onClick = {() => { setRankingType("Rating"); setSortDirection(!sortDirection); }}>Rank</button></th>
                         <th>Players</th>
-                        <th>Rating</th>
-                        <th>Winrate</th>
-                        <th>Wins</th>
-                        <th>Losses</th>
-                        <th>Last Played</th>
+                        <th><button onClick={() => {setRankingType("Rating"); setSortDirection(!sortDirection);}}>Rating</button></th>
+                        <th><button onClick={() => {setRankingType("winRate"); setSortDirection(!sortDirection);}}>Winrate</button></th>
+                        <th><button onClick={() => {setRankingType("wins"); setSortDirection(!sortDirection);}}>Wins</button></th>
+                        <th><button onClick={() => {setRankingType("losses"); setSortDirection(!sortDirection);}}>Losses</button></th>
+                        <th><button onClick={() => {setRankingType("LastPlayed"); setSortDirection(!sortDirection);}}>Last Played</button></th>
                     </tr>
                 </thead>
                 <tbody>
