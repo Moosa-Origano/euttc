@@ -127,4 +127,5 @@ const combinedMatchCSV = Papa.unparse(allMatchHistory)
 // saving data as RatingHistory and MatchHistory
 await fs.writeFile("./public/data/RatingHistory.csv", combinedRatingCSV, "utf-8")
 await fs.writeFile("./public/data/MatchHistory.csv", combinedMatchCSV, "utf-8")
+// success
 

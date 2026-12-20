@@ -4,7 +4,7 @@ import "./App.css";
 import Leaderboard from "./Leaderboard.jsx";
 
 function App() {
-    const [players, setPlayers] = useState([]); // state to hold the playe rdata, initialised to empty
+    const [players, setPlayers] = useState([]); // state to hold the player data, initialised to empty
     const [error, setError] = useState(null); 
 
     // useEffect hook to fetch player data from the CSV file when the component generates for the first time. Have empty dependency array so only runs once.
@@ -42,7 +42,7 @@ function App() {
     }, []);
 
     if (error) return <p>{error}</p>;
-    console.log(players);
+    //console.log(players);
 
     return (
         <main>
