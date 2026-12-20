@@ -3,6 +3,8 @@ import SearchBar from "./SearchBar.jsx";
 import Papa from "papaparse";
 import "./Leaderboard.css"
 
+// players:
+
 function Leaderboard( { players }) {
     const [searchPlayer, setSearchPlayer] = useState(""); // state to hold the search for player 
     const [matchHistory, setMatchHistory] = useState([]); // state to hold the match history data
@@ -43,10 +45,12 @@ function Leaderboard( { players }) {
     }, [])
 
 
-    let sortedPlayers = [...players].sort((a, b) => b[rankingType] - a[rankingType]); // sort players by rating in descending order
+    let sortedPlayers = [...players].sort((a, b) => b.Rating - a.Rating); // sort players by rating in descending order
     const currentPlayers = sortedPlayers.filter(player => player.LastPlayed >= "2026-09-01"); // filter players who have played since start of THIS semester
+    
 
-    // add rank to each player based on their position in the sorted array. can't just calculate it anymore as we filter the list 
+
+    // add rank, wins, losses, and winrate to each player object.
     const rankedPlayers = currentPlayers.map((player, index) => {
         const playerMatches = matchHistory.filter(match => match.PlayerID === player.ID && match.EventDate >= "2026-09-01"); // filter match history for matches played by each player since start of THIS semester
         const wins = playerMatches.filter(match => match.WonLost === "W").length; // count no. of wins per player
@@ -62,12 +66,13 @@ function Leaderboard( { players }) {
             rank: index + 1,
             wins,
             losses,
-            winRate
+            winRate,
         };
     });
 
+    // sort the players based on the chosen rank type and sort direction
     let sortedRankedPlayers = [...rankedPlayers].sort((a, b) => {
-        if (sortDirection === true) {
+        if (sortDirection === true) { // ascending by default, gets flipped if button pressed
             return a[rankingType] - b[rankingType];
         } else {
             return b[rankingType] - a[rankingType];
@@ -78,6 +83,10 @@ function Leaderboard( { players }) {
 
     return (
         <div>
+            <button>7 Days</button>
+            <button>30 Days</button>
+            <button>Season</button>
+            <button>All Time</button>
             <SearchBar searchPlayer={searchPlayer} setSearchPlayer={setSearchPlayer} /> {/* passing the search state and set state function to the SearchBar component */}
 
             <table>
@@ -86,6 +95,7 @@ function Leaderboard( { players }) {
                         <th><button onClick = {() => { setRankingType("Rating"); setSortDirection(!sortDirection); }}>Rank</button></th>
                         <th>Players</th>
                         <th><button onClick={() => {setRankingType("Rating"); setSortDirection(!sortDirection);}}>Rating</button></th>
+                        <th><button onClick={() => {setRankingType("StDev"); setSortDirection(!sortDirection);}}>Standard Deviation</button></th>
                         <th><button onClick={() => {setRankingType("winRate"); setSortDirection(!sortDirection);}}>Winrate</button></th>
                         <th><button onClick={() => {setRankingType("wins"); setSortDirection(!sortDirection);}}>Wins</button></th>
                         <th><button onClick={() => {setRankingType("losses"); setSortDirection(!sortDirection);}}>Losses</button></th>
@@ -98,6 +108,7 @@ function Leaderboard( { players }) {
                             <td>{player.rank}</td>
                             <td>{player.Name}</td>
                             <td>{player.Rating}</td>
+                            <td>{player.StDev}</td>
                             <td>{player.winRate}%</td>
                             <td>{player.wins}</td>
                             <td>{player.losses}</td>

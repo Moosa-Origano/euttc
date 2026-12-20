@@ -47,7 +47,6 @@ function App() {
     return (
         <main>
             <h1>EUTTC Leaderboard</h1>
-            <button>Hello</button>
             {/* passing the player data to the Leaderboard component */}
             <Leaderboard players={players} /> 
         </main>

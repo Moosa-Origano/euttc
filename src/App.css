@@ -6,7 +6,7 @@ body {
     margin: 0;
     font-family: Arial, sans-serif;
     background-color: #f4f6f9;
-    color:rgb(22, 22, 80)
+    color:rgb(22, 80, 50)
 }
 
 main {
@@ -27,7 +27,7 @@ th, td {
 }
 
 th {
-    background-color: #14213d;
+    background-color: #1c7448;
     color: white;
 }
 
@@ -36,5 +36,5 @@ td {
 }
 
 tbody tr:hover {
-    background-color: #edf2f7;
+    background-color: #edf7f0;
 }
