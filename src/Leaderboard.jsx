@@ -3,7 +3,9 @@ import SearchBar from "./SearchBar.jsx";
 import Papa from "papaparse";
 import "./Leaderboard.css"
 
-// players:
+function handlePlayerClick(playerID) {
+    console.log("Clicked player:", playerID)
+}
 
 function Leaderboard( { players }) {
     const [searchPlayer, setSearchPlayer] = useState(""); // state to hold the search for player 
@@ -78,8 +80,9 @@ function Leaderboard( { players }) {
             return b[rankingType] - a[rankingType];
         }
     });
-
-    const filteredPlayers = sortedRankedPlayers.filter(player => player.Name.toLowerCase().includes(searchPlayer.toLowerCase().trim())); // filter players based on search input, ignoring case and whitespace
+    
+    // filter players based on search input, ignoring case and whitespace
+    const filteredPlayers = sortedRankedPlayers.filter(player => player.Name.toLowerCase().includes(searchPlayer.toLowerCase().trim())); 
 
     return (
         <div>
@@ -104,7 +107,10 @@ function Leaderboard( { players }) {
                 </thead>
                 <tbody>
                     {filteredPlayers.map((player, index) => (
-                        <tr key={player.ID}>
+                        <tr key={player.ID}
+                            onClick={() => handlePlayerClick(player.ID)}
+                            className = "clickableRow"
+                        >
                             <td>{player.rank}</td>
                             <td>{player.Name}</td>
                             <td>{player.Rating}</td>
