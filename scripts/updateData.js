@@ -33,10 +33,29 @@ async function getPlayerHistory(playerID) {
     const ratingsHistoryList = parseCSV(ratingCSV)
     const matchHistoryList = parseCSV(matchCSV)
 
-    const ratingHistory = ratingsHistoryList.map(row => ({PlayerID: playerID, ...row}))
-    const matchHistory = matchHistoryList.map(row => ({PlayerID: playerID, ...row}))
+    const ratingHistory = ratingsHistoryList.map(row => (
+        {
+            PlayerID: playerID,
+            ...row
+        }))
+    const matchHistory = matchHistoryList.map(row => (
+        {
+            PlayerID: playerID,
+            EventID: row.EventID,
+            EventDate: row.EventDate,
+            //OpponentID: row.OpponentID, not including
+            OpponentName: row.OpponentName,
+            OpponentMean: row.OpponentMean,
+            // OpponentStDev: row.OpponentStDev 
+            // WonLost: row.WonLost 
+            PointChange: row.PointChange,
+            //MatchesPlayersPlayedInEvent: row.MatchesPlayersPlayedInEvent
+            //Score: row.Score,
+            PlayerMean: row.PlayerMean,
+            PlayerStDev: row.PlayerStDev
+            }))
 
-    console.log(ratingHistory);
+    //console.log(ratingHistory);
     //     PlayerID: 162599,
     // EventID: 57275,
     // EventDate: '2025-09-22',
