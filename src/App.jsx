@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import Papa from "papaparse";
 import "./App.css";
-import Leaderboard from "./Leaderboard.jsx";
+import Leaderboard from "./leaderboard.jsx";
 
 function App() {
     const [players, setPlayers] = useState([]); // state to hold the player data, initialised to empty

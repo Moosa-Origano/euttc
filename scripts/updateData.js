@@ -38,21 +38,27 @@ async function getPlayerHistory(playerID) {
             PlayerID: playerID,
             ...row
         }))
-    const matchHistory = matchHistoryList.map(row => (
+    // const matchHistory = matchHistoryList.map(row => (
+    //     {
+    //         PlayerID: playerID,
+    //         EventID: row.EventID,
+    //         EventDate: row.EventDate,
+    //         //OpponentID: row.OpponentID, not including
+    //         OpponentName: row.OpponentName,
+    //         OpponentMean: row.OpponentMean,
+    //         // OpponentStDev: row.OpponentStDev 
+    //         // WonLost: row.WonLost 
+    //         PointChange: row.PointChange,
+    //         //MatchesPlayersPlayedInEvent: row.MatchesPlayersPlayedInEvent
+    //         //Score: row.Score,
+    //         PlayerMean: row.PlayerMean,
+    //         PlayerStDev: row.PlayerStDev
+    //         }))
+
+        const matchHistory = matchHistoryList.map(row => (
         {
             PlayerID: playerID,
-            EventID: row.EventID,
-            EventDate: row.EventDate,
-            //OpponentID: row.OpponentID, not including
-            OpponentName: row.OpponentName,
-            OpponentMean: row.OpponentMean,
-            // OpponentStDev: row.OpponentStDev 
-            // WonLost: row.WonLost 
-            PointChange: row.PointChange,
-            //MatchesPlayersPlayedInEvent: row.MatchesPlayersPlayedInEvent
-            //Score: row.Score,
-            PlayerMean: row.PlayerMean,
-            PlayerStDev: row.PlayerStDev
+            ...row
             }))
 
     //console.log(ratingHistory);
