@@ -3,9 +3,7 @@ import SearchBar from "./SearchBar.jsx";
 import Papa from "papaparse";
 import "./Leaderboard.css"
 
-function handlePlayerClick(playerID) {
-    console.log("Clicked player:", playerID)
-}
+import PlayerProfile from "./playerProfile.jsx"
 
 function Leaderboard( { players }) {
     const [searchPlayer, setSearchPlayer] = useState(""); // state to hold the search for player 
@@ -13,6 +11,8 @@ function Leaderboard( { players }) {
     const [error, setError] = useState(null);
     const [rankingType, setRankingType] = useState("Rating")
     const [sortDirection, setSortDirection] = useState(false)
+    const [selectedPlayerID, setSelectedPlayerID] = useState(null)
+    const [selectedPlayerName, setSelectedPlayerName] = useState("")
 
     useEffect(() => {
         async function fetchMatchHistory() {
@@ -85,44 +85,56 @@ function Leaderboard( { players }) {
     const filteredPlayers = sortedRankedPlayers.filter(player => player.Name.toLowerCase().includes(searchPlayer.toLowerCase().trim())); 
 
     return (
-        <div>
-            <button>7 Days</button>
-            <button>30 Days</button>
-            <button>Season</button>
-            <button>All Time</button>
-            <SearchBar searchPlayer={searchPlayer} setSearchPlayer={setSearchPlayer} /> {/* passing the search state and set state function to the SearchBar component */}
+        <div className="leaderboardContainer">
+            <div className = "leaderboard">
+                <button>7 Days</button>
+                <button>30 Days</button>
+                <button>Season</button>
+                <button>All Time</button>
+                <SearchBar searchPlayer={searchPlayer} setSearchPlayer={setSearchPlayer} /> {/* passing the search state and set state function to the SearchBar component */}
 
-            <table>
-                <thead>
-                    <tr>
-                        <th><button onClick = {() => { setRankingType("Rating"); setSortDirection(!sortDirection); }}>Rank</button></th>
-                        <th>Players</th>
-                        <th><button onClick={() => {setRankingType("Rating"); setSortDirection(!sortDirection);}}>Rating</button></th>
-                        <th><button onClick={() => {setRankingType("StDev"); setSortDirection(!sortDirection);}}>Standard Deviation</button></th>
-                        <th><button onClick={() => {setRankingType("winRate"); setSortDirection(!sortDirection);}}>Winrate</button></th>
-                        <th><button onClick={() => {setRankingType("wins"); setSortDirection(!sortDirection);}}>Wins</button></th>
-                        <th><button onClick={() => {setRankingType("losses"); setSortDirection(!sortDirection);}}>Losses</button></th>
-                        <th><button onClick={() => {setRankingType("LastPlayed"); setSortDirection(!sortDirection);}}>Last Played</button></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {filteredPlayers.map((player, index) => (
-                        <tr key={player.ID}
-                            onClick={() => handlePlayerClick(player.ID)}
-                            className = "clickableRow"
-                        >
-                            <td>{player.rank}</td>
-                            <td>{player.Name}</td>
-                            <td>{player.Rating}</td>
-                            <td>{player.StDev}</td>
-                            <td>{player.winRate}%</td>
-                            <td>{player.wins}</td>
-                            <td>{player.losses}</td>
-                            <td>{player.LastPlayed}</td>
+                <table>
+                    <thead>
+                        <tr>
+                            <th><button onClick = {() => { setRankingType("Rating"); setSortDirection(!sortDirection); }}>Rank</button></th>
+                            <th>Players</th>
+                            <th><button onClick={() => {setRankingType("Rating"); setSortDirection(!sortDirection);}}>Rating</button></th>
+                            <th><button onClick={() => {setRankingType("StDev"); setSortDirection(!sortDirection);}}>Standard Deviation</button></th>
+                            <th><button onClick={() => {setRankingType("winRate"); setSortDirection(!sortDirection);}}>Winrate</button></th>
+                            <th><button onClick={() => {setRankingType("wins"); setSortDirection(!sortDirection);}}>Wins</button></th>
+                            <th><button onClick={() => {setRankingType("losses"); setSortDirection(!sortDirection);}}>Losses</button></th>
+                            <th><button onClick={() => {setRankingType("LastPlayed"); setSortDirection(!sortDirection);}}>Last Played</button></th>
                         </tr>
-                    ))}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        {filteredPlayers.map((player, index) => (
+                            <tr key={player.ID}
+                                // on click generate the playerprofile, only passing the relevent matches
+                                onClick={() => { setSelectedPlayerID(player.ID); setSelectedPlayerName(player.Name)}}
+                                className = "clickableRow"
+                            >
+                                <td>{player.rank}</td>
+                                <td>{player.Name}</td>
+                                <td>{player.Rating}</td>
+                                <td>{player.StDev}</td>
+                                <td>{player.winRate}%</td>
+                                <td>{player.wins}</td>
+                                <td>{player.losses}</td>
+                                <td>{player.LastPlayed}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+            {/* rendering the player profile, only with the data filtered for our match id */}
+            {selectedPlayerID !== null && (
+                <PlayerProfile
+                    playerName = {selectedPlayerName}
+                    playerID = {selectedPlayerID}
+                    matchHistory = {matchHistory.filter(match => match.PlayerID === selectedPlayerID)}
+                    onClose={() => setSelectedPlayerID(null)}
+                    />
+            )}
         </div>
     );
 }
