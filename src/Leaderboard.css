@@ -1,0 +1,223 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: rgb(22, 80, 22);
+}
+
+#root {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+main {
+    width: 100%;
+    max-width: none;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+
+button {
+    background-color: #1c7448;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    text-align: center;
+    font-size: 16px;
+    margin: 4px 2px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.15s ease;
+}
+
+button:hover {
+    background-color: #1c563d;
+}
+
+
+.leaderboardContainer {
+    display: grid;
+    grid-template-columns: minmax(0, 72fr) minmax(0, 28fr);
+    align-items: start;
+    gap: 20px;
+    width: 100%;
+}
+
+
+.leaderboard {
+    width: 100%;
+    min-width: 0;
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.leaderboard:only-child {
+    grid-column: 1 / -1;
+}
+
+
+.leaderboard table {
+    width: 100%;
+    min-width: 0;
+    border-collapse: collapse;
+    table-layout: auto;
+    font-size: 15px;
+}
+
+.leaderboard th {
+    background-color: #1c7448;
+    color: white;
+    padding: 12px 6px;
+    text-align: center;
+    font-weight: bold;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.leaderboard td {
+    padding: 12px 6px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+/* Table header sorting buttons */
+
+.leaderboard th button {
+    background-color: transparent;
+    color: white;
+    padding: 4px;
+    margin: 0;
+    font-size: inherit;
+    font-weight: bold;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-width: 100%;
+}
+
+.leaderboard th button:hover {
+    background-color: #1c563d;
+}
+
+/* Player names */
+
+.leaderboard th:nth-child(2),
+.leaderboard td:nth-child(2) {
+    text-align: left;
+    width: 23%;
+    padding-left: 12px;
+}
+
+.leaderboard tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Clickable rows */
+
+.clickableRow {
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.clickableRow:hover {
+    background-color: #e2f2e8;
+}
+
+/* Search bar */
+
+.leaderboard input {
+    width: 100%;
+    padding: 12px 16px;
+    margin: 8px 0 20px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+    outline: none;
+}
+
+.leaderboard input:focus {
+    border-color: #1c7448;
+    box-shadow: 0 0 0 3px rgba(28, 116, 72, 0.1);
+}
+
+/* Player profile */
+
+.playerProfile {
+    width: 100%;
+    min-width: 0;
+    background-color: white;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    overflow-wrap: anywhere;
+    position: sticky;
+    top: 20px;
+}
+
+.playerProfile h2 {
+    margin-top: 12px;
+    font-size: 22px;
+}
+
+.playerProfile p {
+    color: #374151;
+}
+
+/* Smaller laptops */
+
+@media (max-width: 1300px) {
+    .leaderboard table {
+        font-size: 13px;
+    }
+
+    .leaderboard th,
+    .leaderboard td {
+        padding: 10px 4px;
+    }
+
+    .leaderboard {
+        padding: 12px;
+    }
+
+    .playerProfile {
+        padding: 14px;
+    }
+}
+
+/* Mobile and tablets */
+
+@media (max-width: 900px) {
+    main {
+        padding: 0 10px;
+    }
+
+    .leaderboardContainer {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .playerProfile {
+        position: static;
+    }
+
+    .leaderboard table {
+        font-size: 12px;
+    }
+
+    .leaderboard th,
+    .leaderboard td {
+        padding: 8px 3px;
+    }
+}
