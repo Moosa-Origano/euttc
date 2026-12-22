@@ -28,7 +28,9 @@ import "./playerProfile.css"
 function PlayerProfile({ playerObject,  matchHistory, onClose }) {
     console.log(playerObject)
 
+    // filtering for matches past 1st September this year
     const filteredMatchList = matchHistory.filter(match => match.EventDate >= "2026-09-01")
+    // transforming each match into a list element
     const matchList = filteredMatchList.map((match, index) => 
         <li key={index}>
             <span className={`winLoss ${match.WonLost === "W" ? "win" : "loss"}`}>
@@ -66,6 +68,12 @@ function PlayerProfile({ playerObject,  matchHistory, onClose }) {
                     <p className = "statValue">{playerObject.wins}-{playerObject.losses}  </p>
                 </div>
             </div>
+
+            <div className = "graphContainer">
+                Graph -
+
+            </div>
+
             <div className = "matchListContainer">
                 <h3>Match History</h3>
                 <ul>

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import SearchBar from "./SearchBar.jsx";
 import Papa from "papaparse";
 import "./Leaderboard.css"
+import nameChange from "./nameChange.js";
 
 import PlayerProfile from "./playerProfile.jsx"
 
@@ -69,6 +70,7 @@ function Leaderboard( { players }) {
             wins,
             losses,
             winRate,
+            Name: nameChange(player.Name)
         };
     });
 
@@ -87,7 +89,7 @@ function Leaderboard( { players }) {
     return (
         <div className="leaderboardContainer">
             <div className = "leaderboard">
-                <button onClick = {() => setExpandedView(!expandedView)}>Expand View</button>
+                <button onClick = {() => setExpandedView(!expandedView)}>Change View</button>
 
                 {/* passing the search state and set state function to the SearchBar component */}
                 <SearchBar searchPlayer={searchPlayer} setSearchPlayer={setSearchPlayer} />
