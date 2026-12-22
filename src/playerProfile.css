@@ -1,0 +1,121 @@
+.playerProfile {
+    background-color: rgb(255, 255, 255);
+    border-radius: 20px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    min-width: 0;
+}
+
+/* Profile header */
+
+.profileHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 12px;
+    color: white;
+}
+
+
+
+.topContainer {
+    background-image: linear-gradient(to right, #35991a  , #81b66f);    padding: 20px;
+    border-radius: 20px;
+    border-bottom-right-radius: 0px;
+    border-bottom-left-radius: 0px;
+    color: white;
+}
+
+.closeButton {
+    opacity: 1;
+    background: rgba(4, 170, 109, 0)
+}
+
+.closeButton:hover {
+    opacity: 0.9;
+    background-color: #dc2626;
+}
+
+.profileHeader h3 {
+    margin: 0.5;
+    font-size: 18px;
+}
+
+/* Player statistics */
+
+.statsContainer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    text-align: center;
+    row-gap: 8px;
+    padding: 20px 0;
+}
+
+.statsContainer h1 {
+    grid-column: 1 / -1;
+    font-size: 28px;
+    margin: 0 0 16px;
+}
+
+.statName {
+    font-size: 13px;
+    color: #b8d6b2;
+    margin: 0;
+}
+
+.statValue {
+    font-size: 19px;
+    font-weight: bold;
+    margin: 0;
+}
+
+/* Match history */
+
+.matchListContainer {
+    border-top: 1px solid #e5e7eb;
+    padding: 20px;
+}
+
+.matchListContainer h3 {
+    font-size: 18px;
+    margin: 18px 0 12px;
+}
+
+.matchListContainer ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.matchListContainer li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 8px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
+.winLoss {
+    font-weight: bold;
+    width: 20px;
+}
+
+.opponentName {
+    flex: 1;
+}
+
+.eloChange {
+    font-weight: bold;
+}
+
+.win {
+    color: #16803c;
+}
+
+.loss {
+    color: #dc2626;
+}

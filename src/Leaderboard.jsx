@@ -11,8 +11,8 @@ function Leaderboard( { players }) {
     const [error, setError] = useState(null);
     const [rankingType, setRankingType] = useState("Rating")
     const [sortDirection, setSortDirection] = useState(false)
-    const [selectedPlayerID, setSelectedPlayerID] = useState(null)
-    const [selectedPlayerName, setSelectedPlayerName] = useState("")
+    const [selectedPlayerObject, setSelectedPlayerObject] = useState(null)
+    const [expandedView, setExpandedView] = useState(false)
 
     useEffect(() => {
         async function fetchMatchHistory() {
@@ -87,19 +87,20 @@ function Leaderboard( { players }) {
     return (
         <div className="leaderboardContainer">
             <div className = "leaderboard">
-                <button>7 Days</button>
-                <button>30 Days</button>
-                <button>Season</button>
-                <button>All Time</button>
-                <SearchBar searchPlayer={searchPlayer} setSearchPlayer={setSearchPlayer} /> {/* passing the search state and set state function to the SearchBar component */}
+                <button onClick = {() => setExpandedView(!expandedView)}>Expand View</button>
 
+                {/* passing the search state and set state function to the SearchBar component */}
+                <SearchBar searchPlayer={searchPlayer} setSearchPlayer={setSearchPlayer} />
+
+                {/* conditionally rendering more or less depending on expanded view button being clicked */}
+                {expandedView &&
                 <table>
                     <thead>
                         <tr>
                             <th><button onClick = {() => { setRankingType("Rating"); setSortDirection(!sortDirection); }}>Rank</button></th>
                             <th>Players</th>
                             <th><button onClick={() => {setRankingType("Rating"); setSortDirection(!sortDirection);}}>Rating</button></th>
-                            <th><button onClick={() => {setRankingType("StDev"); setSortDirection(!sortDirection);}}>Standard Deviation</button></th>
+                            <th><button onClick={() => {setRankingType("StDev"); setSortDirection(!sortDirection);}}>SD</button></th>
                             <th><button onClick={() => {setRankingType("winRate"); setSortDirection(!sortDirection);}}>Winrate</button></th>
                             <th><button onClick={() => {setRankingType("wins"); setSortDirection(!sortDirection);}}>Wins</button></th>
                             <th><button onClick={() => {setRankingType("losses"); setSortDirection(!sortDirection);}}>Losses</button></th>
@@ -110,7 +111,7 @@ function Leaderboard( { players }) {
                         {filteredPlayers.map((player, index) => (
                             <tr key={player.ID}
                                 // on click generate the playerprofile, only passing the relevent matches
-                                onClick={() => { setSelectedPlayerID(player.ID); setSelectedPlayerName(player.Name)}}
+                                onClick={() => { setSelectedPlayerObject(player)}}
                                 className = "clickableRow"
                             >
                                 <td>{player.rank}</td>
@@ -125,14 +126,44 @@ function Leaderboard( { players }) {
                         ))}
                     </tbody>
                 </table>
+                }
+
+                {/* alternative: only generating rank, players, rating, winrate */}
+                {!expandedView &&
+                <table>
+                    <thead>
+                        <tr>
+                            <th><button onClick = {() => { setRankingType("Rating"); setSortDirection(!sortDirection); }}>Rank</button></th>
+                            <th>Players</th>
+                            <th><button onClick={() => {setRankingType("Rating"); setSortDirection(!sortDirection);}}>Rating</button></th>
+                            <th><button onClick={() => {setRankingType("winRate"); setSortDirection(!sortDirection);}}>Winrate</button></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {filteredPlayers.map((player, index) => (
+                            <tr key={player.ID}
+                                // on click generate the playerprofile, only passing the relevent matches
+                                onClick={() => { setSelectedPlayerObject(player)}}
+                                className = "clickableRow"
+                            >
+                                <td>{player.rank}</td>
+                                <td>{player.Name}</td>
+                                <td>{player.Rating}</td>
+                                <td>{player.winRate}%</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+                }
+
+
             </div>
             {/* rendering the player profile, only with the data filtered for our match id */}
-            {selectedPlayerID !== null && (
+            {selectedPlayerObject !== null && (
                 <PlayerProfile
-                    playerName = {selectedPlayerName}
-                    playerID = {selectedPlayerID}
-                    matchHistory = {matchHistory.filter(match => match.PlayerID === selectedPlayerID)}
-                    onClose={() => setSelectedPlayerID(null)}
+                    playerObject = {selectedPlayerObject}
+                    matchHistory = {matchHistory.filter(match => match.PlayerID === selectedPlayerObject.ID)}
+                    onClose={() => setSelectedPlayerObject(null)}
                     />
             )}
         </div>
