@@ -119,3 +119,8 @@
 .loss {
     color: #dc2626;
 }
+
+.graphContainer {
+    padding-top: 20px;
+    padding-right: 10px;
+}

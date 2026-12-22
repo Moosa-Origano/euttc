@@ -1,4 +1,7 @@
+import PlayerGraph from "./playerGraph";
 import "./playerProfile.css"
+
+// playerObject:
 // {
 //     "Name": "Sheng, Yi",
 //     "ID": 179181,
@@ -25,8 +28,25 @@ import "./playerProfile.css"
 //     "winRate": "62.5"
 // }
 
-function PlayerProfile({ playerObject,  matchHistory, onClose }) {
-    console.log(playerObject)
+// matchHistory
+// {
+//     "PlayerID": 162759,
+//     "EventID": 64402,
+//     "EventDate": "2026-11-30",
+//     "OpponentID": 138569,
+//     "OpponentName": "Hart, Alex",
+//     "OpponentMean": 1528,
+//     "OpponentStDev": 49,
+//     "WonLost": "W",
+//     "PointChange": 2,
+//     "MatchesPlayersPlayedInEvent": 1,
+//     "Score": "8,7,-11,2",
+//     "PlayerMean": 1762,
+//     "PlayerStDev": 56
+// }
+
+function PlayerProfile({ playerObject,  matchHistory, ratingHistory, onClose }) {
+    console.log(ratingHistory)
 
     // filtering for matches past 1st September this year
     const filteredMatchList = matchHistory.filter(match => match.EventDate >= "2026-09-01")
@@ -46,6 +66,17 @@ function PlayerProfile({ playerObject,  matchHistory, onClose }) {
             </span>
         </li>
     );
+
+    // filtering and mapping the rating history to only the data and rating 
+    const reversedRatingHistory = ratingHistory.filter(event => event.EventDate >= "2026-09-01").reverse()
+    const graphData = ([{
+        date: "Start",
+        rating: reversedRatingHistory[0].InitialMean
+    }, 
+    ...reversedRatingHistory.map(event => ({
+        date: event.EventDate.slice(-5),
+        rating: event.FinalMean
+    }))])
 
     return (
         <div className="playerProfile">
@@ -70,8 +101,7 @@ function PlayerProfile({ playerObject,  matchHistory, onClose }) {
             </div>
 
             <div className = "graphContainer">
-                Graph -
-
+                <PlayerGraph graphData = {graphData}/>
             </div>
 
             <div className = "matchListContainer">

@@ -9,6 +9,7 @@ import PlayerProfile from "./playerProfile.jsx"
 function Leaderboard( { players }) {
     const [searchPlayer, setSearchPlayer] = useState(""); // state to hold the search for player 
     const [matchHistory, setMatchHistory] = useState([]); // state to hold the match history data
+    const [ratingHistory, setRatingHistory] = useState(null);
     const [error, setError] = useState(null);
     const [rankingType, setRankingType] = useState("Rating")
     const [sortDirection, setSortDirection] = useState(false)
@@ -16,16 +17,29 @@ function Leaderboard( { players }) {
     const [expandedView, setExpandedView] = useState(false)
 
     useEffect(() => {
-        async function fetchMatchHistory() {
+        async function fetchMatchAndRatingHistory() {
             try {
                 const matchData = await fetch("/data/MatchHistory.csv");
+                const ratingData = await fetch ("/data/RatingHistory.csv");
+
                 if (!matchData.ok) {
                     throw new Error("No match history data found.");
                 }
 
+                if (!ratingData.ok) {
+                    throw new Error("No rating history data found")
+                }
+
                 const matchCSV = await matchData.text()
+                const ratingCSV = await ratingData.text()
 
                 const matchResults = Papa.parse(matchCSV, {
+                    header: true,
+                    dynamicTyping: true,
+                    skipEmptyLines: true
+                })
+
+                const ratingResults = Papa.parse(ratingCSV, {
                     header: true,
                     dynamicTyping: true,
                     skipEmptyLines: true
@@ -35,23 +49,25 @@ function Leaderboard( { players }) {
                     throw new Error("Could not parse match history data, but MatchHistory.csv file was found.");
                 }
 
-                setMatchHistory(matchResults.data); // setting all match history info into state
-                console.log(matchHistory.data);
+                if (ratingResults.errors.length > 0) {
+                    throw new Error("Could not parse match history data, but MatchHistory.csv file was found.");
+                }
 
+                setMatchHistory(matchResults.data); // setting all match history info into state
+                setRatingHistory(ratingResults.data)
 
             } catch (err) {
                 setError(err.message);
             }
 
         }
-        fetchMatchHistory();
+        fetchMatchAndRatingHistory();
     }, [])
 
 
     let sortedPlayers = [...players].sort((a, b) => b.Rating - a.Rating); // sort players by rating in descending order
     const currentPlayers = sortedPlayers.filter(player => player.LastPlayed >= "2026-09-01"); // filter players who have played since start of THIS semester
     
-
 
     // add rank, wins, losses, and winrate to each player object.
     const rankedPlayers = currentPlayers.map((player, index) => {
@@ -165,6 +181,7 @@ function Leaderboard( { players }) {
                 <PlayerProfile
                     playerObject = {selectedPlayerObject}
                     matchHistory = {matchHistory.filter(match => match.PlayerID === selectedPlayerObject.ID)}
+                    ratingHistory = {ratingHistory.filter(event => event.PlayerID === selectedPlayerObject.ID)}
                     onClose={() => setSelectedPlayerObject(null)}
                     />
             )}
