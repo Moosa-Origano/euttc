@@ -100,10 +100,11 @@ function PlayerProfile({ playerObject,  matchHistory, ratingHistory, onClose, ti
     else {
          reversedRatingHistory = [...ratingHistory].reverse()
     }
-        const graphData = ([{
-            date: "Start",
-            rating: reversedRatingHistory[0].InitialMean
-        }, 
+        const graphData = ([
+        // {
+        //     date: "Start",
+        //     rating: reversedRatingHistory[0].InitialMean
+        // }, 
         ...reversedRatingHistory.map(event => ({
         date: timePeriod === "season"
             ? `${event.EventDate.slice(-2)} ${monthDictionary[event.EventDate.slice(5, 7)]}`
