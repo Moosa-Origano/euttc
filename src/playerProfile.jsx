@@ -48,6 +48,20 @@ import { useState } from "react";
 
 function PlayerProfile({ playerObject,  matchHistory, ratingHistory, onClose, timePeriod, setTimePeriod }) {
     //console.log(ratingHistory)
+    const monthDictionary = {
+        "01": "Jan",
+        "02": "Feb",
+        "03": "Mar",
+        "04": "Apr",
+        "05": "May",
+        "06": "Jun",
+        "07": "Jul",
+        "08": "Aug",
+        "09": "Sep",
+        "10": "Oct",
+        "11": "Nov",
+        "12": "Dec"
+    }
 
 
     // filtering for matches past 1st September this year if season check
@@ -91,8 +105,10 @@ function PlayerProfile({ playerObject,  matchHistory, ratingHistory, onClose, ti
             rating: reversedRatingHistory[0].InitialMean
         }, 
         ...reversedRatingHistory.map(event => ({
-            date: event.EventDate.slice(-5),
-            rating: event.FinalMean
+        date: timePeriod === "season"
+            ? `${event.EventDate.slice(-2)} ${monthDictionary[event.EventDate.slice(5, 7)]}`
+            : `${monthDictionary[event.EventDate.slice(5, 7)]} ${event.EventDate.slice(2,4)}`,            
+        rating: event.FinalMean
         }))])
 
     return (
@@ -114,11 +130,6 @@ function PlayerProfile({ playerObject,  matchHistory, ratingHistory, onClose, ti
                     <p className = "statValue">#{playerObject.rank}</p>
                     <p className = "statValue">{playerObject.winRate}%</p>
                     <p className = "statValue">{playerObject.wins}-{playerObject.losses}  </p>
-
-                    <select value = {timePeriod} onChange={(e) => setTimePeriod(e.target.value)}>
-                            <option value ="season">Season</option>
-                            <option value = "allTime">All time</option>
-                    </select>
                 </div>
             </div>
 

@@ -74,9 +74,15 @@ function Leaderboard( { players }) {
 
     // add rank, wins, losses, and winrate to each player object.
     const rankedPlayers = currentPlayers.map((player, index) => {
-        const playerMatches = matchHistory.filter(match => match.PlayerID === player.ID && match.EventDate >= "2026-09-01"); // filter match history for matches played by each player since start of THIS semester
-        const wins = playerMatches.filter(match => match.WonLost === "W").length; // count no. of wins per player
-        const losses = playerMatches.filter(match => match.WonLost === "L").length; // count no. of losses per player
+
+        // filter match history for matches played by each player since start of THIS semester unless we have alltime, then all match history
+        const playerMatches = (timePeriod === "season") ?
+        matchHistory.filter(match => match.PlayerID === player.ID && match.EventDate >= "2026-09-01") 
+        : matchHistory.filter(match => match.PlayerID === player.ID)
+
+        // count no. of wins/losses per player by filtering for wins and calculating length of array
+        const wins = playerMatches.filter(match => match.WonLost === "W").length; 
+        const losses = playerMatches.filter(match => match.WonLost === "L").length; 
         const totalMatches = wins + losses;
 
         let winRate = 0;
@@ -89,6 +95,7 @@ function Leaderboard( { players }) {
             wins,
             losses,
             winRate,
+            // changing from LastName, FirstName -> FirstName LastName
             Name: nameChange(player.Name)
         };
     });
@@ -109,6 +116,11 @@ function Leaderboard( { players }) {
         <div className="leaderboardContainer">
             <div className = "leaderboard">
                 <button onClick = {() => setExpandedView(!expandedView)}>Change View</button>
+                {/* selecting all match history or just since the start of this academic year */}
+                <select value = {timePeriod} onChange={(e) => setTimePeriod(e.target.value)}>
+                        <option value ="season">Season</option>
+                        <option value = "allTime">All time</option>
+                </select>
 
                 {/* passing the search state and set state function to the SearchBar component */}
                 <SearchBar searchPlayer={searchPlayer} setSearchPlayer={setSearchPlayer} />
