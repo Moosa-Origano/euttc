@@ -1,5 +1,6 @@
 import PlayerGraph from "./playerGraph";
 import "./playerProfile.css"
+import { useState } from "react";
 
 // playerObject:
 // {
@@ -45,11 +46,20 @@ import "./playerProfile.css"
 //     "PlayerStDev": 56
 // }
 
-function PlayerProfile({ playerObject,  matchHistory, ratingHistory, onClose }) {
-    console.log(ratingHistory)
+function PlayerProfile({ playerObject,  matchHistory, ratingHistory, onClose, timePeriod, setTimePeriod }) {
+    //console.log(ratingHistory)
 
-    // filtering for matches past 1st September this year
-    const filteredMatchList = matchHistory.filter(match => match.EventDate >= "2026-09-01")
+
+    // filtering for matches past 1st September this year if season check
+    let filteredMatchList = []
+
+    if (timePeriod === "season") {
+    filteredMatchList = matchHistory.filter(match => match.EventDate >= "2026-09-01")
+    }
+
+    else {
+        filteredMatchList = matchHistory
+    }
     // transforming each match into a list element
     const matchList = filteredMatchList.map((match, index) => 
         <li key={index}>
@@ -67,16 +77,23 @@ function PlayerProfile({ playerObject,  matchHistory, ratingHistory, onClose }) 
         </li>
     );
 
+    let reversedRatingHistory = []
     // filtering and mapping the rating history to only the data and rating 
-    const reversedRatingHistory = ratingHistory.filter(event => event.EventDate >= "2026-09-01").reverse()
-    const graphData = ([{
-        date: "Start",
-        rating: reversedRatingHistory[0].InitialMean
-    }, 
-    ...reversedRatingHistory.map(event => ({
-        date: event.EventDate.slice(-5),
-        rating: event.FinalMean
-    }))])
+    if (timePeriod === "season"){
+         reversedRatingHistory = ratingHistory.filter(event => event.EventDate >= "2026-09-01").reverse()
+    }
+
+    else {
+         reversedRatingHistory = [...ratingHistory].reverse()
+    }
+        const graphData = ([{
+            date: "Start",
+            rating: reversedRatingHistory[0].InitialMean
+        }, 
+        ...reversedRatingHistory.map(event => ({
+            date: event.EventDate.slice(-5),
+            rating: event.FinalMean
+        }))])
 
     return (
         <div className="playerProfile">
@@ -97,11 +114,16 @@ function PlayerProfile({ playerObject,  matchHistory, ratingHistory, onClose }) 
                     <p className = "statValue">#{playerObject.rank}</p>
                     <p className = "statValue">{playerObject.winRate}%</p>
                     <p className = "statValue">{playerObject.wins}-{playerObject.losses}  </p>
+
+                    <select value = {timePeriod} onChange={(e) => setTimePeriod(e.target.value)}>
+                            <option value ="season">Season</option>
+                            <option value = "allTime">All time</option>
+                    </select>
                 </div>
             </div>
 
             <div className = "graphContainer">
-                <PlayerGraph graphData = {graphData}/>
+                <PlayerGraph graphData = {graphData} timePeriod = {timePeriod}/>
             </div>
 
             <div className = "matchListContainer">

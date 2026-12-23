@@ -9,12 +9,15 @@ import PlayerProfile from "./playerProfile.jsx"
 function Leaderboard( { players }) {
     const [searchPlayer, setSearchPlayer] = useState(""); // state to hold the search for player 
     const [matchHistory, setMatchHistory] = useState([]); // state to hold the match history data
-    const [ratingHistory, setRatingHistory] = useState(null);
+    const [ratingHistory, setRatingHistory] = useState([]);
     const [error, setError] = useState(null);
     const [rankingType, setRankingType] = useState("Rating")
     const [sortDirection, setSortDirection] = useState(false)
     const [selectedPlayerObject, setSelectedPlayerObject] = useState(null)
     const [expandedView, setExpandedView] = useState(false)
+    // for setting season or alltime, determining what data is shown for the graph and playerlist
+    const [timePeriod, setTimePeriod] = useState("season")
+
 
     useEffect(() => {
         async function fetchMatchAndRatingHistory() {
@@ -112,6 +115,7 @@ function Leaderboard( { players }) {
 
                 {/* conditionally rendering more or less depending on expanded view button being clicked */}
                 {expandedView &&
+                <div className = "playerRowContainer">
                 <table>
                     <thead>
                         <tr>
@@ -144,10 +148,12 @@ function Leaderboard( { players }) {
                         ))}
                     </tbody>
                 </table>
+                </div>
                 }
 
                 {/* alternative: only generating rank, players, rating, winrate */}
                 {!expandedView &&
+                <div className = "playerRowContainer">
                 <table>
                     <thead>
                         <tr>
@@ -172,6 +178,7 @@ function Leaderboard( { players }) {
                         ))}
                     </tbody>
                 </table>
+                </div>
                 }
 
 
@@ -183,6 +190,8 @@ function Leaderboard( { players }) {
                     matchHistory = {matchHistory.filter(match => match.PlayerID === selectedPlayerObject.ID)}
                     ratingHistory = {ratingHistory.filter(event => event.PlayerID === selectedPlayerObject.ID)}
                     onClose={() => setSelectedPlayerObject(null)}
+                    timePeriod = {timePeriod}
+                    setTimePeriod={setTimePeriod}
                     />
             )}
         </div>
