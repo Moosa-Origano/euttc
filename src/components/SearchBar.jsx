@@ -1,4 +1,4 @@
-import "./SearchBar.css";
+import "./../styles/SearchBar.css";
 
 function SearchBar( {searchPlayer, setSearchPlayer}) { // search bar component that takes in the item we're looking for and set to update it
     return (

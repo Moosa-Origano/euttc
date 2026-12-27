@@ -1,7 +1,16 @@
 import { useState, useEffect } from "react";
 import Papa from "papaparse";
-import "./App.css";
-import Leaderboard from "./leaderboard.jsx";
+import "./styles/App.css";
+import Leaderboard from "./pages/leaderboard.jsx";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar"
+import Home from "./pages/Home"
+import Teams from "./pages/Teams"
+import IMS from "./pages/IMS"
+import ClubChamps from "./pages/ClubChamps"
+import Events from "./pages/Events"
+
+
 
 function App() {
     const [players, setPlayers] = useState([]); // state to hold the player data, initialised to empty
@@ -45,11 +54,19 @@ function App() {
     //console.log(players);
 
     return (
-        <main>
-            <h1>EUTTC Leaderboard</h1>
-            {/* passing the player data to the Leaderboard component */}
-            <Leaderboard players={players} /> 
-        </main>
+        <BrowserRouter>
+            <Navbar />
+            <main>
+                <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/leaderboard" element={<Leaderboard players={players} />} />
+                    <Route path="/teams" element={<Teams />} />
+                    <Route path="/ims" element={<IMS />} />
+                    <Route path="/club-champs" element={<ClubChamps />} />
+                    <Route path="/events" element={<Events />} />
+                </Routes>
+            </main>
+        </BrowserRouter>
     );
 }
 

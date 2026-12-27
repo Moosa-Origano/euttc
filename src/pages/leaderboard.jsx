@@ -1,10 +1,9 @@
 import { useState, useEffect } from "react";
-import SearchBar from "./SearchBar.jsx";
+import SearchBar from "../components/SearchBar.jsx";
 import Papa from "papaparse";
-import "./Leaderboard.css"
-import nameChange from "./nameChange.js";
-
-import PlayerProfile from "./playerProfile.jsx"
+import "../styles/Leaderboard.css"
+import nameChange from "../../scripts/nameChange.js";
+import PlayerProfile from "../components/playerProfile.jsx"
 
 function Leaderboard( { players }) {
     const [searchPlayer, setSearchPlayer] = useState(""); // state to hold the search for player 
@@ -113,6 +112,8 @@ function Leaderboard( { players }) {
     const filteredPlayers = sortedRankedPlayers.filter(player => player.Name.toLowerCase().includes(searchPlayer.toLowerCase().trim())); 
 
     return (
+        <>
+        <h1>Edinburgh University Table Tennis Club Leaderboard</h1>
         <div className="leaderboardContainer">
             <div className = "leaderboard">
                 <button onClick = {() => setExpandedView(!expandedView)}>Change View</button>
@@ -207,6 +208,7 @@ function Leaderboard( { players }) {
                     />
             )}
         </div>
+        </>
     );
 }
 

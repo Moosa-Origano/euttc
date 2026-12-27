@@ -1,5 +1,5 @@
 import PlayerGraph from "./playerGraph";
-import "./playerProfile.css"
+import "./../styles/playerProfile.css"
 import { useState } from "react";
 
 // playerObject:
