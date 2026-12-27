@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
-import SearchBar from "../components/SearchBar.jsx";
+import SearchBar from "../components/LeaderboardComponents/SearchBar.jsx";
 import Papa from "papaparse";
 import "../styles/Leaderboard.css"
 import nameChange from "../../scripts/nameChange.js";
-import PlayerProfile from "../components/playerProfile.jsx"
+import PlayerProfile from "../components/LeaderboardComponents/playerProfile.jsx"
 
 function Leaderboard( { players }) {
     const [searchPlayer, setSearchPlayer] = useState(""); // state to hold the search for player 
