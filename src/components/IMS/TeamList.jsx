@@ -13,9 +13,37 @@ export async function findCurrentActiveSeason() {
     return { data, error }
 }
 
-export default function TeamsList({ refresh }) {
+async function removePlayerFromTeam(teamID, playerID) {
+    const { error } = await supabase
+    .from("ims_team_members")
+    .delete()
+    .eq("team_id", teamID)
+    .eq("player_id", playerID)
+    .select()
+    .single()
+
+    return { error }
+
+}
+
+export default function TeamsList({ refresh, refreshData }) {
     const [teams, setTeams] = useState([]);
 
+
+    // 
+    async function handleRemove(teamID, playerID, playerName) {
+        const confirmed = window.confirm(`Remove ${playerName} from team?`)
+        if (!confirmed) {
+            return
+        }
+
+        const { error } = await removePlayerFromTeam(teamID, playerID)
+        if (error) {
+            console.log(error.message)
+            return
+        }
+        refreshData()
+    }
 
     // getting all teams from database
     useEffect(() => {
@@ -84,10 +112,16 @@ export default function TeamsList({ refresh }) {
                             <p>No players assigned yet.</p>
                         )}
 
-                        <ul>
+                        <ul className = "teamPlayerList">
                             {team.ims_team_members.map(member => (
                                 <li key={member.ims_players.id}>
                                     {member.ims_players.name}
+
+                                    <button 
+                                    className="removePlayer" 
+                                    onClick={() => handleRemove(team.id, member.ims_players.id, member.ims_players.name)}>
+                                        Remove
+                                    </button>
                                 </li>
                             ))}
                         </ul>

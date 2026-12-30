@@ -97,7 +97,7 @@ function IMSAdmin() {
             <h2>Team Management</h2>
             <AddTeam refreshData={refreshData} />
             <AssignPlayer refresh = {refresh} refreshData={refreshData}/>
-            <TeamList refresh ={refresh} />
+            <TeamList refresh ={refresh} refreshData={refreshData}  />
 
         </div>
     );

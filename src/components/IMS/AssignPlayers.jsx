@@ -92,9 +92,6 @@ export default function AssignPlayer({ refresh, refreshData }) {
 
             setTeams(teams)
             setPlayers(availablePlayers)
-
-            console.log(teams)
-            console.log(availablePlayers)
         }
 
         fetchData()
