@@ -7,7 +7,7 @@ async function addPlayerToDatabase(name) {
     return ({data, error})
 }
 
-export default function AddPlayer() {
+export default function AddPlayer({ refreshData }) {
     const [name, setName] = useState("")
     const [message, setMessage] = useState("")
     // need to prevent spamming the button from creating duplicate teams
@@ -34,6 +34,7 @@ export default function AddPlayer() {
         } else {
             setMessage(`${name} added successfully`)
             setName("")
+            refreshData()
         }
 
         setLoading(false)

@@ -10,7 +10,7 @@ async function addTeamToDatabase(name, seasonID) {
     return ({data, error})
 }
 
-export async function findCurrentActiveSeason() {
+async function findCurrentActiveSeason() {
     const { data, error} = await supabase
     .from("ims_seasons")
     .select("id")
@@ -20,7 +20,7 @@ export async function findCurrentActiveSeason() {
     return { data, error }
 }
 
-export default function AddTeam() {
+export default function AddTeam( { refreshData }) {
     const [name, setName] = useState("")
     const [message, setMessage] = useState("")
     // need to prevent spamming the button from creating duplicate players
@@ -57,6 +57,7 @@ export default function AddTeam() {
         } else {
             setMessage(`Team ${name} added successfully`)
             setName("")
+            refreshData()
         }
 
         setLoading(false)

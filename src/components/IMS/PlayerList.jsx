@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "../../lib/supabase";
 import  "../../styles/playerProfile.css"
 
-export default function PlayerList() {
+export default function PlayerList({ refresh }) {
     const [players, setPlayers] = useState([]);
 
     // getting all IMS players from database
@@ -27,7 +27,7 @@ export default function PlayerList() {
         }
 
         fetchPlayers();
-    }, []);
+    }, [refresh]);
 
     return (
         <div className="matchListContainer">

@@ -13,7 +13,7 @@ export async function findCurrentActiveSeason() {
     return { data, error }
 }
 
-export default function TeamsList() {
+export default function TeamsList({ refresh }) {
     const [teams, setTeams] = useState([]);
 
 
@@ -66,7 +66,7 @@ export default function TeamsList() {
         }
 
         fetchTeams();
-    }, []);
+    }, [refresh]);
 
     return (
             <div className="teamsList">

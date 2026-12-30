@@ -5,10 +5,16 @@ import AddPlayer from "../components/IMS/AddPlayer";
 import PlayerList from "../components/IMS/PlayerList";
 import AddTeam from "../components/IMS/AddTeam"
 import TeamList from "../components/IMS/TeamList";
+import AssignPlayer from "../components/IMS/AssignPlayers";
 
 function IMSAdmin() {
     const [user, setUser] = useState(null);
     const [isCommittee, setIsCommittee] = useState(false);
+    // want to refresh using dep. array so components update when db changes happen and we immediately see visual changes
+    const [refresh, setRefresh] = useState(false)
+    function refreshData () {
+        setRefresh(prev => !prev)
+    }
 
     useEffect(() => {
             supabase.auth.onAuthStateChange((event, session) => {
@@ -85,12 +91,14 @@ function IMSAdmin() {
             </button>
 
             <h2>Player Management</h2>
-            <AddPlayer />
-            <PlayerList />
+            <AddPlayer refreshData={refreshData}/>
+            <PlayerList refresh={refresh} />
 
             <h2>Team Management</h2>
-            <AddTeam />
-            <TeamList />
+            <AddTeam refreshData={refreshData} />
+            <AssignPlayer refresh = {refresh} refreshData={refreshData}/>
+            <TeamList refresh ={refresh} />
+
         </div>
     );
 }
