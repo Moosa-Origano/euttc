@@ -9,7 +9,7 @@ import Teams from "./pages/Teams"
 import IMS from "./pages/IMS"
 import ClubChamps from "./pages/ClubChamps"
 import Events from "./pages/Events"
-
+import IMSAdmin from "./pages/IMSAdmin";
 
 
 function App() {
@@ -62,6 +62,7 @@ function App() {
                     <Route path="/leaderboard" element={<Leaderboard players={players} />} />
                     <Route path="/teams" element={<Teams />} />
                     <Route path="/ims" element={<IMS />} />
+                    <Route path="/ims/admin" element={<IMSAdmin />} />
                     <Route path="/club-champs" element={<ClubChamps />} />
                     <Route path="/events" element={<Events />} />
                 </Routes>

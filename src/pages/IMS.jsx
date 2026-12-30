@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
+import { NavLink } from "react-router-dom";
+
 
 async function fetchTeams(seasonID) {
     const { data, error } = await supabase
@@ -60,6 +62,10 @@ function IMS() {
 
     return (
         <div>
+
+            <nav className = "navbar">
+            <NavLink to="/ims/admin">Admin</NavLink>
+            </nav>
             <h1>IMS</h1>
 
             {seasons.map(season => (

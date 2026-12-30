@@ -1,0 +1,90 @@
+import { useState, useEffect } from "react";
+import { supabase } from "../lib/supabase";
+import CommitteeLogin from "../components/IMS/CommitteeLogin";
+
+function IMSAdmin() {
+    const [user, setUser] = useState(null);
+    const [isCommittee, setIsCommittee] = useState(false);
+
+    useEffect(() => {
+            supabase.auth.onAuthStateChange((event, session) => {
+                setIsCommittee(false);
+                // if someone logs in store their user object in state, otherwise set null
+                if (session != null && session.user != null) {
+                    setUser(session.user);
+                } else {
+                    setUser(null);
+                }
+            });
+    }, []);
+
+    // need to check committee whenever logged in user changes, so have dependency array contain user
+    useEffect(() => {
+        if (!user) return;
+        
+        // ensuring real committee member 
+        async function checkCommittee() {
+            const { data, error } = await supabase
+                .from("committee_members")
+                .select("user_id")
+                .eq("user_id", user.id);
+
+            if (error) {
+                console.error(error);
+                setIsCommittee(false);
+            // if matching record then grant access
+            } else if (data.length > 0) {
+                setIsCommittee(true);
+
+            } else {
+                setIsCommittee(false);
+            }
+        }
+
+        checkCommittee();
+    }, [user]);
+
+    // logging out
+    async function handleLogout() {
+        const { error } = await supabase.auth.signOut({
+            scope: "local"
+        });
+
+        if (error) {
+            console.error(error);
+        }
+    }
+
+    // if no one logged in display the committee login form
+    if (!user) {
+        return <CommitteeLogin />;
+    }
+
+    // if not commitee member but logged in return no access
+    if (!isCommittee) {
+        return (
+            <div>
+                <p>Committee access required.</p>
+                <button onClick={handleLogout}>Logout</button>
+            </div>
+        );
+    }
+
+    return (
+        <div className="imsAdmin">
+            <h1>IMS Administration</h1>
+
+            <p>Logged in as {user.email}</p>
+
+            <button onClick={handleLogout}>
+                Logout
+            </button>
+
+            <h2>Player Management</h2>
+
+            <h2>Team Management</h2>
+        </div>
+    );
+}
+
+export default IMSAdmin;
