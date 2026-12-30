@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabase";
 import { NavLink } from "react-router-dom";
-
-
 async function fetchTeams(seasonID) {
     const { data, error } = await supabase
         .from("ims_teams")

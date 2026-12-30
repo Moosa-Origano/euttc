@@ -1,6 +1,10 @@
 import { useState, useEffect } from "react";
 import { supabase } from "../lib/supabase";
 import CommitteeLogin from "../components/IMS/CommitteeLogin";
+import AddPlayer from "../components/IMS/AddPlayer";
+import PlayerList from "../components/IMS/PlayerList";
+import AddTeam from "../components/IMS/AddTeam"
+import TeamList from "../components/IMS/TeamList";
 
 function IMSAdmin() {
     const [user, setUser] = useState(null);
@@ -81,8 +85,12 @@ function IMSAdmin() {
             </button>
 
             <h2>Player Management</h2>
+            <AddPlayer />
+            <PlayerList />
 
             <h2>Team Management</h2>
+            <AddTeam />
+            <TeamList />
         </div>
     );
 }
