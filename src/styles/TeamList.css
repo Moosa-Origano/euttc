@@ -1,0 +1,79 @@
+.teamsList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin-top: 24px;
+}
+
+.teamsList h2 {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 26px;
+    color: #165016;
+}
+
+.team {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: box-shadow 0.2s ease;
+}
+
+.team:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.team h3 {
+    margin: 0 0 12px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #1c7448;
+    font-size: 20px;
+    color: #1c7448;
+}
+
+.team p {
+    margin: 10px 0;
+    font-size: 14px;
+    color: #666;
+}
+
+.team ul {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
+}
+
+.team li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    margin-bottom: 8px;
+    background-color: #f4f6f9;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #264b36;
+    transition: background-color 0.15s ease;
+}
+
+.team li:hover {
+    background-color: #e4f2ea;
+}
+
+
+
+
+@media (max-width: 600px) {
+    .teamsList {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .team {
+        padding: 16px;
+    }
+}
